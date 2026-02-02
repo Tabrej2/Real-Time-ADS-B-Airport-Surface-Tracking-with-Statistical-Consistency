@@ -1,0 +1,288 @@
+# Airport reference locations and bounding boxes
+# bbox uses degrees lat/lon; keep small for surface ops
+KJFK: # New York JFK
+  lat0: 40.6413
+  lon0: -73.7781
+  lat_min: 40.60
+  lat_max: 40.70
+  lon_min: -73.90
+  lon_max: -73.70
+KLAX: # Los Angeles
+  lat0: 33.9416
+  lon0: -118.4085
+  lat_min: 33.90
+  lat_max: 34.05
+  lon_min: -118.55
+  lon_max: -118.30
+EGLL: # London Heathrow
+  lat0: 51.4700
+  lon0: -0.4543
+  lat_min: 51.43
+  lat_max: 51.52
+  lon_min: -0.54
+  lon_max: -0.35
+
+KATL:  # Atlanta
+  lat0: 33.6407
+  lon0: -84.4277
+  lat_min: 33.60
+  lat_max: 33.67
+  lon_min: -84.47
+  lon_max: -84.39
+
+OMDB:  # Dubai
+  lat0: 25.2532
+  lon0: 55.3657
+  lat_min: 25.23
+  lat_max: 25.28
+  lon_min: 55.34
+  lon_max: 55.39
+
+VIDP:  # Delhi 
+  lat0: 28.5562
+  lon0: 77.1000
+  lat_min: 28.53
+  lat_max: 28.58
+  lon_min: 77.07
+  lon_max: 77.13
+
+# Extended airport set (kept exactly as provided to match data collection sources)
+ATL_KATL:
+  lat0: 33.6407
+  lon0: -84.4277
+  lat_min: 33.5207
+  lat_max: 33.7607
+  lon_min: -84.571839
+  lon_max: -84.283561
+
+PEK_ZBAA:
+  lat0: 40.0799
+  lon0: 116.6031
+  lat_min: 39.9599
+  lat_max: 40.1999
+  lon_min: 116.446267
+  lon_max: 116.759933
+
+LHR_EGLL:
+  lat0: 51.47
+  lon0: -0.4543
+  lat_min: 51.35
+  lat_max: 51.59
+  lon_min: -0.647738
+  lon_max: -0.260862
+
+HND_RJTT:
+  lat0: 35.5494
+  lon0: 139.7798
+  lat_min: 35.4294
+  lat_max: 35.6694
+  lon_min: 139.632488
+  lon_max: 139.927112
+
+DXB_OMDB:
+  lat0: 25.2532
+  lon0: 55.3657
+  lat_min: 25.1332
+  lat_max: 25.3732
+  lon_min: 55.233322
+  lon_max: 55.498078
+
+LAX_KLAX:
+  lat0: 33.9416
+  lon0: -118.4085
+  lat_min: 33.8216
+  lat_max: 34.0616
+  lon_min: -118.553450
+  lon_max: -118.263550
+
+ORD_KORD:
+  lat0: 41.9742
+  lon0: -87.9073
+  lat_min: 41.8542
+  lat_max: 42.0942
+  lon_min: -88.068355
+  lon_max: -87.746245
+
+CDG_LFPG:
+  lat0: 49.0097
+  lon0: 2.5479
+  lat_min: 48.8897
+  lat_max: 49.1297
+  lon_min: 2.365482
+  lon_max: 2.730318
+
+DFW_KDFW:
+  lat0: 32.8998
+  lon0: -97.0403
+  lat_min: 32.7798
+  lat_max: 33.0198
+  lon_min: -97.183282
+  lon_max: -96.897318
+
+FRA_EDDF:
+  lat0: 50.0379
+  lon0: 8.5622
+  lat_min: 49.9179
+  lat_max: 50.1579
+  lon_min: 8.374393
+  lon_max: 8.750007
+
+IST_LTFM:
+  lat0: 41.2753
+  lon0: 28.7519
+  lat_min: 41.1553
+  lat_max: 41.3953
+  lon_min: 28.592010
+  lon_max: 28.911790
+
+AMS_EHAM:
+  lat0: 52.3105
+  lon0: 4.7683
+  lat_min: 52.1905
+  lat_max: 52.4305
+  lon_min: 4.573030
+  lon_max: 4.963570
+
+SIN_WSSS:
+  lat0: 1.3644
+  lon0: 103.9915
+  lat_min: 1.2444
+  lat_max: 1.4844
+  lon_min: 103.871534
+  lon_max: 104.111466
+
+ICN_RKSI:
+  lat0: 37.4602
+  lon0: 126.4407
+  lat_min: 37.3402
+  lat_max: 37.5802
+  lon_min: 126.289403
+  lon_max: 126.591997
+
+DEN_KDEN:
+  lat0: 39.8561
+  lon0: -104.6737
+  lat_min: 39.7361
+  lat_max: 39.9761
+  lon_min: -104.828354
+  lon_max: -104.519046
+
+HKG_VHHH:
+  lat0: 22.308
+  lon0: 113.9185
+  lat_min: 22.188
+  lat_max: 22.428
+  lon_min: 113.788555
+  lon_max: 114.048445
+
+PVG_ZSPD:
+  lat0: 31.1443
+  lon0: 121.8083
+  lat_min: 31.0243
+  lat_max: 31.2643
+  lon_min: 121.668471
+  lon_max: 121.948129
+
+CAN_ZGGG:
+  lat0: 23.3924
+  lon0: 113.2988
+  lat_min: 23.2724
+  lat_max: 23.5124
+  lon_min: 113.168127
+  lon_max: 113.429473
+
+JFK_KJFK:
+  lat0: 40.6413
+  lon0: -73.7781
+  lat_min: 40.5213
+  lat_max: 40.7613
+  lon_min: -73.936619
+  lon_max: -73.619581
+
+SFO_KSFO:
+  lat0: 37.6213
+  lon0: -122.379
+  lat_min: 37.5013
+  lat_max: 37.7413
+  lon_min: -122.530643
+  lon_max: -122.227357
+
+MIA_KMIA:
+  lat0: 25.7959
+  lon0: -80.287
+  lat_min: 25.6759
+  lat_max: 25.9159
+  lon_min: -80.419604
+  lon_max: -80.154396
+
+MAD_LEMD:
+  lat0: 40.4983
+  lon0: -3.5676
+  lat_min: 40.3783
+  lat_max: 40.6183
+  lon_min: -3.725101
+  lon_max: -3.410099
+
+BCN_LEBL:
+  lat0: 41.2974
+  lon0: 2.0833
+  lat_min: 41.1774
+  lat_max: 41.4174
+  lon_min: 1.923374
+  lon_max: 2.243226
+
+MUC_EDDM:
+  lat0: 48.3538
+  lon0: 11.7861
+  lat_min: 48.2338
+  lat_max: 48.4738
+  lon_min: 11.606385
+  lon_max: 11.965815
+
+SYD_YSSY:
+  lat0: -33.9399
+  lon0: 151.1753
+  lat_min: -34.0599
+  lat_max: -33.8199
+  lon_min: 151.030427
+  lon_max: 151.320173
+
+MEL_YMML:
+  lat0: -37.6733
+  lon0: 144.8433
+  lat_min: -37.7933
+  lat_max: -37.5533
+  lon_min: 144.691239
+  lon_max: 144.995361
+
+DEL_VIDP:
+  lat0: 28.5562
+  lon0: 77.1
+  lat_min: 28.4362
+  lat_max: 28.6762
+  lon_min: 76.963281
+  lon_max: 77.236719
+
+BOM_VABB:
+  lat0: 19.0896
+  lon0: 72.8656
+  lat_min: 18.9696
+  lat_max: 19.2096
+  lon_min: 72.738284
+  lon_max: 72.992916
+
+GRU_SBGR:
+  lat0: -23.4356
+  lon0: -46.4731
+  lat_min: -23.5556
+  lat_max: -23.3156
+  lon_min: -46.603624
+  lon_max: -46.342576
+
+YYZ_CYYZ:
+  lat0: 43.6777
+  lon0: -79.6248
+  lat_min: 43.5577
+  lat_max: 43.7977
+  lon_min: -79.792126
+  lon_max: -79.457474

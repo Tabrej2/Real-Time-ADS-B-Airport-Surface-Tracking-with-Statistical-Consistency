@@ -1,0 +1,8 @@
+{
+  "enu_frame": {
+    "enu_origin_lat": 33.64,
+    "enu_origin_lon": -84.44,
+    "enu_origin_alt_m": null,
+    "x_east_y_north_z_up": true
+  }
+}

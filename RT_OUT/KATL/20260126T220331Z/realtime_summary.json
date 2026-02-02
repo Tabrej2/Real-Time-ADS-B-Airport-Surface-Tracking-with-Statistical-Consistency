@@ -1,0 +1,28 @@
+{
+  "fixed": {
+    "continuity_mean": 1.0,
+    "max_m_mean": 9.235010167172724,
+    "nis_alpha_mean": 0.95,
+    "nis_bound_hi_mean": 7.377758908227872,
+    "nis_bound_lo_mean": 0.050635615968579795,
+    "nis_dof_mode_mean": 2,
+    "nis_in_bounds_frac_mean": 0.5505806810811028,
+    "nis_mean_mean": 15.177157184126703,
+    "nis_p95_mean": 19.42522057526125,
+    "p95_m_mean": 8.329813803948834,
+    "rmse_m_mean": 5.325623718876484
+  },
+  "ml": {
+    "continuity_mean": 1.0,
+    "max_m_mean": 4.772009866361472,
+    "nis_alpha_mean": 0.95,
+    "nis_bound_hi_mean": 7.377758908227872,
+    "nis_bound_lo_mean": 0.050635615968579795,
+    "nis_dof_mode_mean": 2,
+    "nis_in_bounds_frac_mean": 0.7415840478147168,
+    "nis_mean_mean": 6.222474471952257,
+    "nis_p95_mean": 4.214261368231713,
+    "p95_m_mean": 4.268793816736293,
+    "rmse_m_mean": 2.634612013484594
+  }
+}

@@ -1,0 +1,133 @@
+numpy
+requests
+pandas
+pyarrow
+matplotlib
+pyyaml
+scipy
+tqdm
+
+
+"""ADSB.lol collector for ATL (ground + low-altitude), CSV output.
+- No auth required.
+- Polls every 30s (configurable) for 24h.
+- Uses bbox->center/radius and /v2/lat/{lat}/lon/{lon}/dist/{nm} endpoint.
+"""
+import csv
+import math
+import time
+from datetime import datetime, timezone
+import requests
+
+# --- CONFIG ---
+LAT_MIN, LAT_MAX = 33.63, 33.65
+LON_MIN, LON_MAX = -84.45, -84.43
+MARGIN_NM = 10.0
+POLL_S = 30
+DURATION_S = 24 * 3600
+TIMEOUT = (8, 45)
+RETRIES = 3
+BACKOFF = 2.0
+JITTER = 0.5
+
+OUTPUT_FILE = f"atl_adsb_{datetime.now(timezone.utc).date()}.csv"
+FIELDS = [
+    "time", "icao24", "callsign", "lat", "lon", "velocity_mps", "heading",
+    "baroaltitude_m", "onground", "seen_pos"
+]
+
+# --- GEO HELPERS ---
+def haversine_nm(lat1, lon1, lat2, lon2):
+    R_m = 6371000.0
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlmb = math.radians(lon2 - lon1)
+    a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlmb / 2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    return (R_m * c) / 1852.0
+
+
+def bbox_to_center_radius_nm(lamin, lamax, lomin, lomax, margin_nm=1.0):
+    latc = 0.5 * (lamin + lamax)
+    lonc = 0.5 * (lomin + lomax)
+    corners = [(lamin, lomin), (lamin, lomax), (lamax, lomin), (lamax, lomax)]
+    r = max(haversine_nm(latc, lonc, la, lo) for la, lo in corners) + margin_nm
+    return latc, lonc, r
+
+
+def adsblol_url(latc, lonc, rnm):
+    return f"https://api.adsb.lol/v2/lat/{latc:.5f}/lon/{lonc:.5f}/dist/{rnm:.2f}"
+
+
+# --- INIT ---
+latc, lonc, rnm = bbox_to_center_radius_nm(LAT_MIN, LAT_MAX, LON_MIN, LON_MAX, margin_nm=MARGIN_NM)
+url = adsblol_url(latc, lonc, rnm)
+session = requests.Session()
+
+with open(OUTPUT_FILE, "w", newline="") as f:
+    csv.writer(f).writerow(FIELDS)
+
+print(f"📡 ADSB.lol ATL collector: url={url} poll={POLL_S}s duration={DURATION_S/3600:.1f}h")
+
+start = time.time(); end = start + DURATION_S
+
+while time.time() < end:
+    try:
+        last_err = None
+        for attempt in range(1, RETRIES + 1):
+            try:
+                resp = session.get(url, timeout=TIMEOUT)
+                if 400 <= resp.status_code < 500 and resp.status_code != 429:
+                    raise RuntimeError(f"Fatal client error {resp.status_code}: {url}")
+                resp.raise_for_status()
+                data = resp.json()
+                break
+            except Exception as e:
+                last_err = e
+                if isinstance(e, RuntimeError) and "Fatal client error" in str(e):
+                    raise
+                if attempt == RETRIES:
+                    raise
+                sleep_d = BACKOFF * attempt + JITTER * attempt
+                print(f"[collect] retry {attempt}/{RETRIES} after error: {e} (sleep {sleep_d:.1f}s)")
+                time.sleep(sleep_d)
+        ts = int(data.get("now", time.time()))
+        ac = data.get("ac", [])
+        rows = []
+        for s in ac:
+            try:
+                gnd = s.get("gnd")
+                alt_baro = s.get("alt_baro")
+                alt_ft = float(alt_baro) if alt_baro is not None else None
+                alt_m = alt_ft * 0.3048 if alt_ft is not None else None
+                gs = s.get("gs")
+                vel_mps = float(gs) * 0.514444 if gs is not None else None
+                # keep surface-ish: on ground OR below 5000 ft (~1524 m)
+                keep = gnd is True or (alt_ft is not None and alt_ft < 5000.0)
+                if not keep:
+                    continue
+                rows.append([
+                    ts,
+                    s.get("hex"),
+                    s.get("call"),
+                    s.get("lat"),
+                    s.get("lon"),
+                    vel_mps,
+                    s.get("track"),
+                    alt_m,
+                    True,  # force on-ground flag for downstream consistency
+                    s.get("seen_pos"),
+                ])
+            except Exception:
+                continue
+        if rows:
+            with open(OUTPUT_FILE, "a", newline="") as f:
+                csv.writer(f).writerows(rows)
+            print(f"✅ {datetime.now(timezone.utc).isoformat()} total={len(ac)} groundish={len(rows)} wrote")
+        else:
+            print(f"⚠️ {datetime.now(timezone.utc).isoformat()} total={len(ac)} zero ground/low-alt rows")
+    except Exception as e:
+        print(f"⚠️ error: {e}")
+    time.sleep(POLL_S)
+
+print("🛑 Collection complete.")
